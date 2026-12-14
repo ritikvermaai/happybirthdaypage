@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#241044">
+  <title>Happy Birthday!</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: white;
+      font-family: system-ui, sans-serif;
+      background: linear-gradient(135deg, #241044, #762c79, #e66b78, #f4a261);
+      background-size: 300% 300%;
+      animation: background-shift 12s ease infinite;
+    }
+
+    .scene {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 700px);
+      padding: clamp(32px, 7vw, 64px) 24px;
+      text-align: center;
+      border: 1px solid #ffffff55;
+      border-radius: 30px;
+      background: #ffffff1c;
+      box-shadow: 0 24px 80px #16062666;
+      backdrop-filter: blur(14px);
+      animation: card-entrance 900ms ease-out both;
+    }
+
+    .cake {
+      display: inline-block;
+      font-size: clamp(64px, 12vw, 100px);
+      filter: drop-shadow(0 10px 18px #35134366);
+      animation: cake-bounce 1.8s ease-in-out infinite;
+    }
+
+    h1 {
+      margin: 12px 0;
+      font-size: clamp(42px, 10vw, 82px);
+      line-height: 1;
+      text-wrap: balance;
+      text-shadow: 0 0 28px #ffd16699;
+      animation: title-glow 2s ease-in-out infinite alternate;
+    }
+
+    .message {
+      max-width: 520px;
+      margin: 20px auto 0;
+      color: #fff7f2;
+      font-size: clamp(16px, 3vw, 21px);
+      line-height: 1.6;
+    }
+
+    .wish {
+      margin-top: 24px;
+      color: #ffe29a;
+      font-size: clamp(15px, 2.5vw, 18px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -180px;
+      width: 62px;
+      height: 78px;
+      border-radius: 50% 50% 45% 45%;
+      background: var(--color);
+      box-shadow: inset -9px -8px 0 #00000018, 0 8px 20px #00000020;
+      opacity: 0.92;
+      animation: balloon-rise var(--duration) linear infinite;
+      animation-delay: var(--delay);
+      will-change: transform;
+    }
+
+    .balloon::before {
+      content: "";
+      position: absolute;
+      left: 25px;
+      bottom: -8px;
+      width: 12px;
+      height: 12px;
+      background: var(--color);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      top: 84px;
+      left: 30px;
+      height: 125px;
+      border-left: 1px solid #ffffffaa;
+    }
+
+    .b1 { left: 7%; --color: #ff6b9d; --duration: 13s; --delay: -2s; }
+    .b2 { left: 23%; --color: #ffd166; --duration: 17s; --delay: -10s; }
+    .b3 { left: 74%; --color: #70e1d1; --duration: 15s; --delay: -6s; }
+    .b4 { left: 89%; --color: #a98bff; --duration: 19s; --delay: -14s; }
+
+    .confetti {
+      position: absolute;
+      top: -20px;
+      left: var(--left);
+      width: 10px;
+      height: 16px;
+      border-radius: 2px;
+      background: var(--color);
+      opacity: 0.9;
+      animation: confetti-fall var(--duration) linear infinite;
+      animation-delay: var(--delay);
+      will-change: transform;
+    }
+
+    .c1  { --left: 5%;  --color: #ffd166; --duration: 5s; --delay: -1s; }
+    .c2  { --left: 15%; --color: #70e1d1; --duration: 7s; --delay: -4s; }
+    .c3  { --left: 28%; --color: #ff6b9d; --duration: 6s; --delay: -2s; }
+    .c4  { --left: 39%; --color: #fff;    --duration: 8s; --delay: -6s; }
+    .c5  { --left: 51%; --color: #ffd166; --duration: 6s; --delay: -3s; }
+    .c6  { --left: 63%; --color: #a98bff; --duration: 7s; --delay: -5s; }
+    .c7  { --left: 77%; --color: #70e1d1; --duration: 5s; --delay: -2s; }
+    .c8  { --left: 91%; --color: #ff6b9d; --duration: 8s; --delay: -7s; }
+
+    .sparkle {
+      position: absolute;
+      color: #fff3a6;
+      font-size: 28px;
+      animation: sparkle 1.5s ease-in-out infinite alternate;
+    }
+
+    .s1 { top: 14%; left: 18%; }
+    .s2 { top: 22%; right: 17%; animation-delay: 500ms; }
+    .s3 { bottom: 18%; left: 18%; animation-delay: 900ms; }
+
+    @keyframes background-shift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes card-entrance {
+      from { opacity: 0; transform: translateY(28px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes cake-bounce {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      50% { transform: translateY(-16px) rotate(4deg); }
+    }
+
+    @keyframes title-glow {
+      from { text-shadow: 0 0 15px #ffd16666; }
+      to { text-shadow: 0 0 34px #ffd166, 0 0 60px #ff6b9d; }
+    }
+
+    @keyframes balloon-rise {
+      from { transform: translate3d(0, 0, 0) rotate(-8deg); }
+      to { transform: translate3d(35px, -140vh, 0) rotate(8deg); }
+    }
+
+    @keyframes confetti-fall {
+      from { transform: translate3d(0, -30px, 0) rotate(0); }
+      to { transform: translate3d(50px, 110vh, 0) rotate(720deg); }
+    }
+
+    @keyframes sparkle {
+      from { opacity: 0.35; transform: scale(0.75) rotate(0); }
+      to { opacity: 1; transform: scale(1.2) rotate(25deg); }
+    }
+
+    @media (max-width: 500px) {
+      .balloon { transform: scale(0.75); }
+      .b2, .b3 { display: none; }
+      .card { padding: 38px 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .balloon, .confetti, .sparkle, .cake, h1, body, .card {
+        animation-duration: 10s;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="scene" aria-hidden="true">
+    <div class="balloon b1"></div>
+    <div class="balloon b2"></div>
+    <div class="balloon b3"></div>
+    <div class="balloon b4"></div>
+
+    <div class="confetti c1"></div>
+    <div class="confetti c2"></div>
+    <div class="confetti c3"></div>
+    <div class="confetti c4"></div>
+    <div class="confetti c5"></div>
+    <div class="confetti c6"></div>
+    <div class="confetti c7"></div>
+    <div class="confetti c8"></div>
+
+    <span class="sparkle s1">✦</span>
+    <span class="sparkle s2">✧</span>
+    <span class="sparkle s3">✦</span>
+  </div>
+
+  <main class="card">
+    <div class="cake" aria-hidden="true">🎂</div>
+    <h1>Happy Birthday!</h1>
+    <p class="message">
+      Wishing you a day filled with laughter, love, and all the little things
+      that make you smile.
+    </p>
+    <p class="wish">🎈 Make a wish and enjoy your special day! 🎈</p>
+  </main>
+</body>
+</html>
